@@ -1,0 +1,13 @@
+/dist/
+__pycache__/
+.env
+.env.*
+!.env.example
+*.dwg
+*.DWG
+*.dxf
+*.DXF
+audit.json
+reference.json
+
+!examples/synthetic-plan.dxf

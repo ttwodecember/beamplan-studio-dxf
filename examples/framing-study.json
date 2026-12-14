@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "kind": "raster-study",
+    "name": "ผังคานตัวอย่างจำลอง",
+    "coordinateUnit": "px",
+    "unitHint": "m",
+    "unitEvidence": "ค่าระยะสมมติสำหรับสาธิตเท่านั้น",
+    "imageSize": {
+      "width": 1280,
+      "height": 720
+    },
+    "anchors": [
+      {
+        "x": 295,
+        "y": 226
+      },
+      {
+        "x": 860,
+        "y": 226
+      },
+      {
+        "x": 295,
+        "y": 582
+      }
+    ]
+  },
+  "next": {
+    "node": 21,
+    "beam": 21,
+    "column": 11,
+    "dimension": 1
+  },
+  "nodes": [
+    {
+      "id": "N-001",
+      "x": 295,
+      "y": 226,
+      "status": "confirmed",
+      "evidence": {
+        "kind": "column",
+        "description": "อ่านสัญลักษณ์เสา C2 ที่กริด A1"
+      },
+      "grid": "A1"
+    },
+    {
+      "id": "N-002",
+      "x": 455,
+      "y": 226,
+      "status": "confirmed",
+      "evidence": {
+        "kind": "column",
+        "description": "อ่านสัญลักษณ์เสา C2 ที่กริด A2"
+      },
+      "grid": "A2"
+    },
+    {
+      "id": "N-003",
+      "x": 630,
+      "y": 226,
+      "status": "confirmed",
+      "evidence": {
+        "kind": "column",
+        "description": "อ่านสัญลักษณ์เสา C2 ที่กริด A3"
+      },
+      "grid": "A3"
+    },
+    {
+      "id": "N-004",
+      "x": 860,
+      "y": 226,
+      "status": "confirmed",
+      "evidence": {
+        "kind": "column",
+        "description": "อ่านสัญลักษณ์เสา C2 ที่กริด A4"
+      },
+      "grid": "A4"
+    },
+    {
+      "id": "N-005",
+      "x": 295,
+      "y": 412,
+      "status": "confirmed",
+      "evidence": {
+        "kind": "column",
+        "description": "อ่านสัญลักษณ์เสา C2 ที่กริด B1"
+      },
+      "grid": "B1"
+    },
+    {
+      "id": "N-006",
+      "x": 455,
+      "y": 412,
+      "status": "confirmed",
+      "evidence": {
+        "kind": "column",
+        "description": "อ่านสัญลักษณ์เสา C2 ที่กริด B2"
+      },
+      "grid": "B2"
+    },
+    {
+      "id": "N-007",
+      "x": 630,
+      "y": 412,
+      "status": "confirmed",
+      "evidence": {
+        "kind": "column",
+        "description": "อ่านสัญลักษณ์เสา C2 ที่กริด B3"
+      },
+      "grid": "B3"
+    },
+    {
+      "id": "N-008",
+      "x": 860,
+      "y": 412,
+      "status": "confirmed",
+      "evidence": {
+        "kind": "column",
+        "description": "อ่านสัญลักษณ์เสา C2 ที่กริด B4"
+      },
+      "grid": "B4"
+    },
+    {
+      "id": "N-009",
+      "x": 295,
+      "y": 582,
+      "status": "confirmed",
+      "evidence": {
+        "kind": "column",
+        "description": "อ่านสัญลักษณ์เสา C1 ที่กริด C1"
+      },
+      "grid": "C1"
+    },
+    {
+      "id": "N-010",
+      "x": 455,
+      "y": 582,
+      "status": "confirmed",
+      "evidence": {
+        "kind": "column",
+        "description": "อ่านสัญลักษณ์เสา C1 ที่กริด C2"
+      },
+      "grid": "C2"
+    },
+    {
+      "id": "N-011",
+      "x": 947,
+      "y": 226,
+      "status": "pending",
+      "evidence": {
+        "kind": "raster-trace",
+        "description": "ตำแหน่งที่อ่านจากภาพ • AE"
+      }
+    },
+    {
+      "id": "N-012",
+      "x": 947,
+      "y": 412,
+      "status": "pending",
+      "evidence": {
+        "kind": "raster-trace",
+        "description": "ตำแหน่งที่อ่านจากภาพ • BE"
+      }
+    },
+    {
+      "id": "N-013",
+      "x": 947,
+      "y": 226,
+      "status": "pending",
+      "evidence": {
+        "kind": "raster-trace",
+        "description": "ตำแหน่งที่อ่านจากภาพ • AE"
+      }
+    },
+    {
+      "id": "N-014",
+      "x": 947,
+      "y": 412,
+      "status": "pending",
+      "evidence": {
+        "kind": "raster-trace",
+        "description": "ตำแหน่งที่อ่านจากภาพ • BE"
+      }
+    },
+    {
+      "id": "N-015",
+      "x": 455,
+      "y": 312,
+      "status": "pending",
+      "evidence": {
+        "kind": "raster-trace",
+        "description": "ตำแหน่งที่อ่านจากภาพ • M2"
+      }
+    },
+    {
+      "id": "N-016",
+      "x": 630,
+      "y": 312,
+      "status": "pending",
+      "evidence": {
+        "kind": "raster-trace",
+        "description": "ตำแหน่งที่อ่านจากภาพ • M3"
+      }
+    },
+    {
+      "id": "N-017",
+      "x": 630,
+      "y": 470,
+      "status": "pending",
+      "evidence": {
+        "kind": "raster-trace",
+        "description": "ตำแหน่งที่อ่านจากภาพ • S3"
+      }
+    },
+    {
+      "id": "N-018",
+      "x": 860,
+      "y": 470,
+      "status": "pending",
+      "evidence": {
+        "kind": "raster-trace",
+        "description": "ตำแหน่งที่อ่านจากภาพ • S4"
+      }
+    },
+    {
+      "id": "N-019",
+      "x": 630,
+      "y": 470,
+      "status": "pending",
+      "evidence": {
+        "kind": "raster-trace",
+        "description": "ตำแหน่งที่อ่านจากภาพ • S3"
+      }
+    },
+    {
+      "id": "N-020",
+      "x": 860,
+      "y": 470,
+      "status": "pending",
+      "evidence": {
+        "kind": "raster-trace",
+        "description": "ตำแหน่งที่อ่านจากภาพ • S4"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "id": "C-001",
+      "name": "C2",
+      "nodeId": "N-001"
+    },
+    {
+      "id": "C-002",
+      "name": "C2",
+      "nodeId": "N-002"
+    },
+    {
+      "id": "C-003",
+      "name": "C2",
+      "nodeId": "N-003"
+    },
+    {
+      "id": "C-004",
+      "name": "C2",
+      "nodeId": "N-004"
+    },
+    {
+      "id": "C-005",
+      "name": "C2",
+      "nodeId": "N-005"
+    },
+    {
+      "id": "C-006",
+      "name": "C2",
+      "nodeId": "N-006"
+    },
+    {
+      "id": "C-007",
+      "name": "C2",
+      "nodeId": "N-007"
+    },
+    {
+      "id": "C-008",
+      "name": "C2",
+      "nodeId": "N-008"
+    },
+    {
+      "id": "C-009",
+      "name": "C1",
+      "nodeId": "N-009"
+    },
+    {
+      "id": "C-010",
+      "name": "C1",
+      "nodeId": "N-010"
+    }
+  ],
+  "beams": [
+    {
+      "id": "SP-001",
+      "name": "B1",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "direct-grid",
+          "referenceId": "X12",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 3.2,
+          "unitHint": "m"
+        }
+      },
+      "note": "",
+      "location": "A1–A2",
+      "parentBeamId": null,
+      "startNodeId": "N-001",
+      "endNodeId": "N-002"
+    },
+    {
+      "id": "SP-002",
+      "name": "B4",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "direct-grid",
+          "referenceId": "X23",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 3.5,
+          "unitHint": "m"
+        }
+      },
+      "note": "",
+      "location": "A2–A3",
+      "parentBeamId": null,
+      "startNodeId": "N-002",
+      "endNodeId": "N-003"
+    },
+    {
+      "id": "SP-003",
+      "name": "B3",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "direct-grid",
+          "referenceId": "X34",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 4.6,
+          "unitHint": "m"
+        }
+      },
+      "note": "",
+      "location": "A3–A4",
+      "parentBeamId": null,
+      "startNodeId": "N-003",
+      "endNodeId": "N-004"
+    },
+    {
+      "id": "SP-004",
+      "name": "B3A",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "direct-grid",
+          "referenceId": "X4E",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 1.74,
+          "unitHint": "m"
+        }
+      },
+      "note": "ตรวจปลายด้านขวาที่ขอบยื่น",
+      "location": "A4–AE",
+      "parentBeamId": null,
+      "startNodeId": "N-004",
+      "endNodeId": "N-011"
+    },
+    {
+      "id": "SP-005",
+      "name": "B3",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "projected-grid",
+          "referenceId": "X12",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 3.2,
+          "unitHint": "m"
+        }
+      },
+      "note": "",
+      "location": "B1–B2",
+      "parentBeamId": null,
+      "startNodeId": "N-005",
+      "endNodeId": "N-006"
+    },
+    {
+      "id": "SP-006",
+      "name": "B4",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "projected-grid",
+          "referenceId": "X23",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 3.5,
+          "unitHint": "m"
+        }
+      },
+      "note": "",
+      "location": "B2–B3",
+      "parentBeamId": null,
+      "startNodeId": "N-006",
+      "endNodeId": "N-007"
+    },
+    {
+      "id": "SP-007",
+      "name": "B3",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "projected-grid",
+          "referenceId": "X34",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 4.6,
+          "unitHint": "m"
+        }
+      },
+      "note": "",
+      "location": "B3–B4",
+      "parentBeamId": null,
+      "startNodeId": "N-007",
+      "endNodeId": "N-008"
+    },
+    {
+      "id": "SP-008",
+      "name": "B3A",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "projected-grid",
+          "referenceId": "X4E",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 1.74,
+          "unitHint": "m"
+        }
+      },
+      "note": "ระยะสมมติอ้างอิงจากแนว A",
+      "location": "B4–BE",
+      "parentBeamId": null,
+      "startNodeId": "N-008",
+      "endNodeId": "N-012"
+    },
+    {
+      "id": "SP-009",
+      "name": "B1",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "projected-grid",
+          "referenceId": "X12",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 3.2,
+          "unitHint": "m"
+        }
+      },
+      "note": "",
+      "location": "C1–C2",
+      "parentBeamId": null,
+      "startNodeId": "N-009",
+      "endNodeId": "N-010"
+    },
+    {
+      "id": "SP-010",
+      "name": "B1",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "direct-grid",
+          "referenceId": "YAB",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 3.72,
+          "unitHint": "m"
+        }
+      },
+      "note": "",
+      "location": "A1–B1",
+      "parentBeamId": null,
+      "startNodeId": "N-001",
+      "endNodeId": "N-005"
+    },
+    {
+      "id": "SP-011",
+      "name": "B2",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "direct-grid",
+          "referenceId": "YBC",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 3.4,
+          "unitHint": "m"
+        }
+      },
+      "note": "",
+      "location": "B1–C1",
+      "parentBeamId": null,
+      "startNodeId": "N-005",
+      "endNodeId": "N-009"
+    },
+    {
+      "id": "SP-012",
+      "name": "B5",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "projected-grid",
+          "referenceId": "YAB",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 3.72,
+          "unitHint": "m"
+        }
+      },
+      "note": "ตัวอย่างป้ายชื่อที่ต้องตรวจ",
+      "location": "A2–B2",
+      "parentBeamId": null,
+      "startNodeId": "N-002",
+      "endNodeId": "N-006"
+    },
+    {
+      "id": "SP-013",
+      "name": "B2",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "projected-grid",
+          "referenceId": "YBC",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 3.4,
+          "unitHint": "m"
+        }
+      },
+      "note": "",
+      "location": "B2–C2",
+      "parentBeamId": null,
+      "startNodeId": "N-006",
+      "endNodeId": "N-010"
+    },
+    {
+      "id": "SP-014",
+      "name": "B5",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "projected-grid",
+          "referenceId": "YAB",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 3.72,
+          "unitHint": "m"
+        }
+      },
+      "note": "ตรวจจุดรับคาน B4 ที่กลางช่วง",
+      "location": "A3–B3",
+      "parentBeamId": null,
+      "startNodeId": "N-003",
+      "endNodeId": "N-007"
+    },
+    {
+      "id": "SP-015",
+      "name": "B3",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "projected-grid",
+          "referenceId": "YAB",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 3.72,
+          "unitHint": "m"
+        }
+      },
+      "note": "",
+      "location": "A4–B4",
+      "parentBeamId": null,
+      "startNodeId": "N-004",
+      "endNodeId": "N-008"
+    },
+    {
+      "id": "SP-016",
+      "name": "B1",
+      "nameStatus": "pending",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "projected-grid",
+          "referenceId": "YAB",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 3.72,
+          "unitHint": "m"
+        }
+      },
+      "note": "ตัวอย่างชื่อและระยะที่ต้องยืนยัน",
+      "location": "AE–BE",
+      "parentBeamId": null,
+      "startNodeId": "N-013",
+      "endNodeId": "N-014"
+    },
+    {
+      "id": "SP-017",
+      "name": "B4",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "projected-grid",
+          "referenceId": "X23",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 3.5,
+          "unitHint": "m"
+        }
+      },
+      "note": "ตรวจทั้งสองปลายที่ชนแนว B5",
+      "location": "M2–M3",
+      "parentBeamId": null,
+      "startNodeId": "N-015",
+      "endNodeId": "N-016"
+    },
+    {
+      "id": "SP-018",
+      "name": "B5A",
+      "nameStatus": "pending",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "projected-grid",
+          "referenceId": "YBS",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 1.16,
+          "unitHint": "m"
+        }
+      },
+      "note": "ตัวอย่างชื่อและแนวอ้างอิงที่ต้องตรวจ",
+      "location": "B3–S3",
+      "parentBeamId": null,
+      "startNodeId": "N-007",
+      "endNodeId": "N-017"
+    },
+    {
+      "id": "SP-019",
+      "name": "B3A",
+      "nameStatus": "pending",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "projected-grid",
+          "referenceId": "YBS",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 1.16,
+          "unitHint": "m"
+        }
+      },
+      "note": "ตัวอย่างชื่อและแนวอ้างอิงที่ต้องตรวจ",
+      "location": "B4–S4",
+      "parentBeamId": null,
+      "startNodeId": "N-008",
+      "endNodeId": "N-018"
+    },
+    {
+      "id": "SP-020",
+      "name": "B1",
+      "nameStatus": "read",
+      "length": {
+        "value": null,
+        "unit": null,
+        "status": "pending",
+        "source": {
+          "kind": "projected-grid",
+          "referenceId": "X34",
+          "description": "ระยะสมมติของผังตัวอย่าง"
+        },
+        "candidate": {
+          "value": 4.6,
+          "unitHint": "m"
+        }
+      },
+      "note": "ระยะเทียบกริด 3–4 ของขอบล่าง S4",
+      "location": "S3–S4",
+      "parentBeamId": null,
+      "startNodeId": "N-019",
+      "endNodeId": "N-020"
+    }
+  ],
+  "references": [
+    {
+      "id": "X12",
+      "value": 3.2,
+      "unitHint": "m",
+      "a": {
+        "x": 295,
+        "y": 161
+      },
+      "b": {
+        "x": 455,
+        "y": 161
+      },
+      "note": "ระยะสมมติของผังตัวอย่าง"
+    },
+    {
+      "id": "X23",
+      "value": 3.5,
+      "unitHint": "m",
+      "a": {
+        "x": 455,
+        "y": 161
+      },
+      "b": {
+        "x": 630,
+        "y": 161
+      },
+      "note": "ระยะสมมติของผังตัวอย่าง"
+    },
+    {
+      "id": "X34",
+      "value": 4.6,
+      "unitHint": "m",
+      "a": {
+        "x": 630,
+        "y": 161
+      },
+      "b": {
+        "x": 860,
+        "y": 161
+      },
+      "note": "ระยะสมมติของผังตัวอย่าง"
+    },
+    {
+      "id": "X4E",
+      "value": 1.74,
+      "unitHint": "m",
+      "a": {
+        "x": 860,
+        "y": 161
+      },
+      "b": {
+        "x": 947,
+        "y": 161
+      },
+      "note": "ระยะสมมติของผังตัวอย่าง"
+    },
+    {
+      "id": "X14",
+      "value": 11.3,
+      "unitHint": "m",
+      "a": {
+        "x": 295,
+        "y": 130
+      },
+      "b": {
+        "x": 860,
+        "y": 130
+      },
+      "note": "ระยะสมมติของผังตัวอย่าง"
+    },
+    {
+      "id": "YAB",
+      "value": 3.72,
+      "unitHint": "m",
+      "a": {
+        "x": 246,
+        "y": 226
+      },
+      "b": {
+        "x": 246,
+        "y": 412
+      },
+      "note": "ระยะสมมติของผังตัวอย่าง"
+    },
+    {
+      "id": "YBC",
+      "value": 3.4,
+      "unitHint": "m",
+      "a": {
+        "x": 246,
+        "y": 412
+      },
+      "b": {
+        "x": 246,
+        "y": 582
+      },
+      "note": "ระยะสมมติของผังตัวอย่าง"
+    },
+    {
+      "id": "YAC",
+      "value": 7.12,
+      "unitHint": "m",
+      "a": {
+        "x": 216,
+        "y": 226
+      },
+      "b": {
+        "x": 216,
+        "y": 582
+      },
+      "note": "ระยะสมมติของผังตัวอย่าง"
+    },
+    {
+      "id": "YAM",
+      "value": 1.72,
+      "unitHint": "m",
+      "a": {
+        "x": 268,
+        "y": 226
+      },
+      "b": {
+        "x": 268,
+        "y": 312
+      },
+      "note": "ระยะสมมติของผังตัวอย่าง"
+    },
+    {
+      "id": "YMB",
+      "value": 2,
+      "unitHint": "m",
+      "a": {
+        "x": 268,
+        "y": 312
+      },
+      "b": {
+        "x": 268,
+        "y": 412
+      },
+      "note": "ระยะสมมติของผังตัวอย่าง"
+    },
+    {
+      "id": "YBS",
+      "value": 1.16,
+      "unitHint": "m",
+      "a": {
+        "x": 268,
+        "y": 412
+      },
+      "b": {
+        "x": 268,
+        "y": 470
+      },
+      "note": "ระยะสมมติของผังตัวอย่าง"
+    }
+  ],
+  "guides": [
+    {
+      "label": "1",
+      "a": {
+        "x": 295,
+        "y": 100
+      },
+      "b": {
+        "x": 295,
+        "y": 630
+      }
+    },
+    {
+      "label": "2",
+      "a": {
+        "x": 455,
+        "y": 100
+      },
+      "b": {
+        "x": 455,
+        "y": 630
+      }
+    },
+    {
+      "label": "3",
+      "a": {
+        "x": 630,
+        "y": 100
+      },
+      "b": {
+        "x": 630,
+        "y": 630
+      }
+    },
+    {
+      "label": "4",
+      "a": {
+        "x": 860,
+        "y": 100
+      },
+      "b": {
+        "x": 860,
+        "y": 630
+      }
+    },
+    {
+      "label": "A",
+      "a": {
+        "x": 195,
+        "y": 226
+      },
+      "b": {
+        "x": 980,
+        "y": 226
+      }
+    },
+    {
+      "label": "B",
+      "a": {
+        "x": 195,
+        "y": 412
+      },
+      "b": {
+        "x": 980,
+        "y": 412
+      }
+    },
+    {
+      "label": "C",
+      "a": {
+        "x": 195,
+        "y": 582
+      },
+      "b": {
+        "x": 980,
+        "y": 582
+      }
+    }
+  ],
+  "decisions": [],
+  "retiredBeams": []
+}

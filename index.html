@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>BeamPlan Studio | ตรวจแปลนโครงสร้าง</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="workspace" id="workspace">
+    <div class="viewport" id="viewport">
+      <canvas id="plan" tabindex="0" aria-label="แปลนโครงสร้าง คลิกขวาที่คานเพื่อเปิดคำสั่ง ใช้รายการช่วงคานเพื่อเลือกด้วยแป้นพิมพ์">แปลนโครงสร้าง</canvas>
+      <div id="canvas-message" class="canvas-message" hidden></div>
+      <section id="selection-card" class="selection-card" aria-label="ช่วงคานที่เลือก" hidden></section>
+      <div class="beam-context" id="beam-context" role="menu" aria-label="คำสั่งช่วงคาน" hidden>
+        <div class="context-title" id="context-title"></div>
+        <button type="button" role="menuitem" data-context="info">เปิด Properties</button>
+        <button type="button" role="menuitem" data-context="name">แก้ชื่อ</button>
+        <button type="button" role="menuitem" data-context="length">ตรวจหรือแก้ระยะ</button>
+        <button type="button" role="menuitem" data-context="start">แก้จุดต้น</button>
+        <button type="button" role="menuitem" data-context="end">แก้จุดปลาย</button>
+      </div>
+    </div>
+
+    <header class="top">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"></span>
+        <div><span>beamplan</span><h1 id="source-name"></h1></div>
+      </div>
+      <div class="view-tabs" role="group" aria-label="มุมมองแบบ">
+        <button type="button" id="view-model" aria-pressed="true">แปลน 2D</button>
+        <button type="button" id="view-source" aria-pressed="false" disabled>แบบต้นฉบับ</button>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="export" class="button secondary" title="บันทึกโครงการเป็น JSON">บันทึก</button>
+        <button type="button" id="export-verified" class="button secondary" title="ส่งช่วงคานที่ผ่านการตรวจไปวิเคราะห์">ส่งช่วงยืนยัน</button>
+        <button type="button" id="open-import" class="button primary">นำเข้าแบบ</button>
+      </div>
+    </header>
+
+    <div class="layers" role="group" aria-label="ชั้นข้อมูลบนแปลน">
+      <div class="layer-row"><label><input type="checkbox" id="view-beams" checked><i></i> คาน</label>
+        <button type="button" id="show-spans" title="เปิดรายการช่วงคาน" aria-label="เปิดรายการช่วงคาน">›</button></div>
+      <div class="layer-row"><label><input type="checkbox" id="view-columns" checked><i></i> เสา</label></div>
+      <div class="layer-row"><label><input type="checkbox" id="view-dims" checked><i></i> ระยะ</label></div>
+      <div class="layer-row"><label><input type="checkbox" id="view-review" checked><i></i> จุดตรวจ <span class="count" id="layer-review-count"></span></label></div>
+      <div class="layer-row" id="overlay-layer" hidden><label><input type="checkbox" id="view-image" checked><i></i> ซ้อนต้นฉบับ</label></div>
+    </div>
+
+    <aside id="details" class="sidebar" aria-label="Properties และรายการตรวจ" hidden>
+      <div class="tabs" role="group" aria-label="เลือกแผงข้อมูล">
+        <button type="button" id="tab-inspector" class="active" aria-pressed="true">Properties</button>
+        <button type="button" id="tab-spans" aria-pressed="false">ช่วงคาน</button>
+        <button type="button" id="tab-review" aria-pressed="false">รอตรวจ <span id="review-count"></span></button>
+        <button type="button" id="close-panel" aria-label="ปิดแผงข้อมูล">×</button>
+      </div>
+      <div id="panel" class="panel"></div>
+    </aside>
+
+    <footer class="plan-footer">
+      <div class="status-summary">
+        <dl class="stats" id="stats"></dl>
+        <button type="button" id="snap-toggle" aria-pressed="true" aria-keyshortcuts="S"
+          title="จับจุดโครงสร้าง จุดตัดกริด และปลายเส้นเมื่อซ้อนต้นฉบับ DXF (S)">จับจุด <strong>เปิด</strong></button>
+        <button type="button" id="snap-midpoint" aria-pressed="false" aria-keyshortcuts="G"
+          title="จับเฉพาะกึ่งกลางคานขณะวาดคานและวางเสา (G)"><span aria-hidden="true">△</span> กึ่งกลาง</button>
+      </div>
+      <div class="tool-row" role="group" aria-label="เครื่องมือแปลน">
+        <div class="tool-group">
+          <button class="tool active" id="mode-select" type="button" aria-pressed="true" title="เลือก (V)" aria-label="เลือก" aria-keyshortcuts="V"><span class="tool-icon icon-select" aria-hidden="true"></span></button>
+          <button class="tool" id="mode-pan" type="button" aria-pressed="false" title="เลื่อนแปลน (H)" aria-label="เลื่อนแปลน" aria-keyshortcuts="H"><span class="tool-icon icon-pan" aria-hidden="true">✥</span></button>
+          <button class="tool" id="mode-beam" type="button" aria-pressed="false" title="วาดคาน (B)" aria-label="วาดคาน" aria-keyshortcuts="B"><span class="tool-icon icon-beam" aria-hidden="true"></span></button>
+          <button class="tool" id="mode-quick" type="button" aria-pressed="false" title="วาดคานเร็ว (Q)" aria-label="วาดคานเร็ว" aria-keyshortcuts="Q"><span class="tool-icon icon-quick" aria-hidden="true"></span></button>
+          <button class="tool" id="mode-column" type="button" aria-pressed="false" title="วางเสา (C)" aria-label="วางเสา" aria-keyshortcuts="C"><span class="tool-icon icon-column" aria-hidden="true"></span></button>
+          <button class="tool" id="mode-reference" type="button" aria-pressed="false" title="เทียบระยะ (M)" aria-label="เทียบระยะ" aria-keyshortcuts="M"><span class="tool-icon icon-reference" aria-hidden="true"></span></button>
+          <button class="tool" id="mode-align" type="button" aria-pressed="false" title="จัดแนวภาพ" aria-label="จัดแนวภาพ" hidden><span class="tool-icon icon-align" aria-hidden="true"></span></button>
+        </div>
+        <div class="tool-group history-tools">
+          <button class="tool" type="button" id="undo" title="ย้อนการแก้ (Ctrl+Z)" aria-label="ย้อนการแก้" disabled>↶</button>
+          <button class="tool" type="button" id="redo" title="ทำซ้ำ (Ctrl+Shift+Z)" aria-label="ทำซ้ำ" disabled>↷</button>
+        </div>
+      </div>
+      <div class="view-actions">
+        <label class="plan-unit"><span>หน่วยแปลน</span>
+          <select id="plan-length-unit" title="เปลี่ยนหน่วยระยะทั้งแปลน"></select>
+        </label>
+        <div class="zoom" role="group" aria-label="ซูมแปลน">
+          <button type="button" id="zoom-out" aria-label="ซูมออก">−</button>
+          <button type="button" id="zoom-fit" title="พอดีพื้นที่" aria-label="แสดงเต็มแปลน"><span id="zoom-percent"></span></button>
+          <button type="button" id="zoom-in" aria-label="ซูมเข้า">+</button>
+        </div>
+        <button type="button" class="button secondary expand" id="fullscreen" title="เต็มหน้าจอ" aria-label="เต็มหน้าจอ">⛶</button>
+        <button type="button" class="button review-button" id="show-reviews">ตรวจโมเดล <span id="footer-review-count" class="count"></span></button>
+      </div>
+    </footer>
+    <div class="plan-meta"><span id="plan-status"></span><span id="coords">X, Y · px</span>
+      <span id="feedback" role="status"></span></div>
+    <span id="source-note" hidden></span>
+  </main>
+
+  <dialog id="import-dialog">
+    <form id="import-form">
+      <h2>นำเข้าไฟล์</h2>
+      <p>พล็อตโครงสร้างจากไฟล์ DXF แบบข้อความ, PNG, JPEG หรือ WebP และเปิดโครงการ JSON ที่บันทึกไว้</p>
+      <label class="field">ไฟล์แปลน<input id="file" type="file" accept=".dxf,.png,.jpg,.jpeg,.webp,.json,image/png,image/jpeg,image/webp,application/json" required></label>
+      <label class="check" id="sample-option" hidden><input id="use-study" type="checkbox"> ใช้ผังที่ถอดจากภาพตัวอย่างเดิม 1280 × 720 เท่านั้น</label>
+      <fieldset id="cad-settings" class="fields" hidden>
+        <legend>ตั้งค่า CAD</legend>
+        <p id="cad-summary" class="help"></p>
+        <div class="row"><label class="field">เลเยอร์คาน<select name="beamLayer" data-cad-role></select></label>
+        <label class="field">เลเยอร์เสา<select name="columnLayer" data-cad-role></select></label></div>
+        <div class="row"><label class="field">เลเยอร์กริด<select name="gridLayer" data-cad-role></select></label>
+        <label class="field">รูปแบบคาน<select name="beamMode"><option value="outlines">ขอบคู่</option><option value="centerlines">เส้นแกน</option></select></label></div>
+        <div class="row"><label class="field">หน่วยต้นฉบับ<select name="unit" id="cad-unit"></select></label>
+        <label class="field">ระบบพิกัด<select name="coordinates"><option value="local">อ้างอิงขอบผัง</option><option value="world">ต้นกำเนิด CAD</option></select></label></div>
+        <div class="row"><label class="field">ชั้นที่บันทึก<input name="story" placeholder="ตามชื่อแผ่น" maxlength="70"></label>
+        <label class="field">ระดับต้นฉบับ<select name="elevation" id="cad-elevation"></select></label></div>
+      </fieldset>
+      <label class="field" id="cad-choice" hidden>เลือกแผ่นที่จะพล็อต<select id="cad-plan"></select></label>
+      <p id="import-progress" role="status"></p>
+      <p class="form-error" id="import-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="button secondary" id="cancel-import" type="button">ยกเลิก</button>
+        <button class="button primary" type="submit">เปิดไฟล์</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="reference-dialog">
+    <form id="reference-form">
+      <h2>ระยะอ้างอิงบนภาพ</h2>
+      <p>กรอกระยะจริงระหว่างสองตำแหน่งที่เลือก</p>
+      <div class="row"><label class="field">ระยะ<input name="value" type="number" min="0" step="any" required></label>
+      <label class="field">หน่วย<select name="unit" required><option value="">เลือกหน่วย</option><option>m</option><option>cm</option><option>mm</option><option>ft</option><option>in</option></select></label></div>
+      <label class="field">ที่มาบนแบบ<input name="source" required placeholder="เช่น เส้นบอกระยะกริด 1–2"></label>
+      <p class="form-error" id="reference-error" role="alert"></p>
+      <div class="dialog-actions"><button class="button secondary" id="cancel-reference" type="button">ยกเลิก</button><button class="button primary" type="submit">บันทึกระยะอ้างอิง</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
